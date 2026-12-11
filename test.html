@@ -7,24 +7,23 @@
         body { font-family: Arial; text-align: center; margin-top: 50px; }
         #result { margin-top: 20px; font-size: 18px; color: blue; white-space: pre-wrap; }
     </style>
-    <!-- نستدعي ملف env.js الذي تم إنشاؤه بواسطة GitHub Actions -->
-    <script src="env.js"></script>
 </head>
 <body>
     <h1>اختبار الاتصال بـ GitHub</h1>
+    
+    <!-- مربع لإدخال التوكن -->
+    <input type="password" id="tokenInput" placeholder="الصق التوكن هنا..." style="padding: 10px; width: 300px;">
     <button onclick="check()" style="padding: 10px 20px; font-size: 16px;">اضغط هنا للاتصال</button>
+    
     <div id="result">جاري الانتظار...</div>
 
     <script>
         async function check() {
-            // قراءة التوكن من ملف env.js
-            const TOKEN = window.ENV_TOKEN; 
-            
+            const TOKEN = document.getElementById('tokenInput').value.trim(); 
             const resultDiv = document.getElementById('result');
             
-            // التحقق من وجود التوكن
             if (!TOKEN) {
-                resultDiv.innerText = "⚠️ لم يتم العثور على التوكن.\nيرجى الانتظار دقيقة حتى ينتهي GitHub من إنشاء ملف env.js.";
+                resultDiv.innerText = "الرجاء إدخال التوكن أولاً!";
                 resultDiv.style.color = "orange";
                 return;
             }
@@ -45,7 +44,7 @@
                     resultDiv.innerText = "تم الاتصال بنجاح! 🎉\n\nمرحباً يا: " + (data.name || data.login);
                     resultDiv.style.color = "green";
                 } else {
-                    resultDiv.innerText = "حدث خطأ: " + response.status;
+                    resultDiv.innerText = "حدث خطأ: " + response.status + "\nتأكد من أن التوكن صحيح ويملك صلاحية القراءة.";
                     resultDiv.style.color = "red";
                 }
             } catch (error) {
@@ -55,4 +54,4 @@
         }
     </script>
 </body>
-    </html>
+        </html>
