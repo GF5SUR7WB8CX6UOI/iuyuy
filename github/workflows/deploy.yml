@@ -1,0 +1,17 @@
+name: Inject Env
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Create env.js
+        run: echo "window.ENV_TOKEN = '${{ secrets.GITHUB_TOKEN }}';" > env.js
+      - name: Commit and Push
+        run: |
+          git config --global user.name 'GitHub Action'
+          git config --global user.email 'action@github.com'
+          git add env.js
+          git commit -m "Update env.js" || exit 0
+          git push
