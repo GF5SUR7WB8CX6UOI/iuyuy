@@ -3,19 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <title>اختبار الاتصال</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        #result { margin-top: 20px; font-size: 18px; color: blue; white-space: pre-wrap; }
+    </style>
+    <!-- نستدعي ملف env.js الذي تم إنشاؤه بواسطة GitHub Actions -->
+    <script src="env.js"></script>
 </head>
 <body>
     <h1>اختبار الاتصال بـ GitHub</h1>
-    <button onclick="check()">اضغط هنا للاتصال</button>
-    <pre id="result">جاري الانتظار...</pre>
+    <button onclick="check()" style="padding: 10px 20px; font-size: 16px;">اضغط هنا للاتصال</button>
+    <div id="result">جاري الانتظار...</div>
 
     <script>
         async function check() {
-            // ✅ الكود التالي يفك تشفير التوكن تلقائياً (لا تمسحه)
-            const TOKEN = atob("Z2l0aHViX3BhdF8xMUI0RUpMMkkwbjkyOUI1MXBGSzZGX0FqS3JLTWtSc0hNa0c5bkg5Q1FDUkR2azI4dDZTdWZiSEVKak1GVVhLRFZURE1QRkJHSFhZR01zYnRk"); 
+            // قراءة التوكن من ملف env.js
+            const TOKEN = window.ENV_TOKEN; 
             
             const resultDiv = document.getElementById('result');
+            
+            // التحقق من وجود التوكن
+            if (!TOKEN) {
+                resultDiv.innerText = "⚠️ لم يتم العثور على التوكن.\nيرجى الانتظار دقيقة حتى ينتهي GitHub من إنشاء ملف env.js.";
+                resultDiv.style.color = "orange";
+                return;
+            }
+
             resultDiv.innerText = "جاري الاتصال...";
+            resultDiv.style.color = "blue";
 
             try {
                 const response = await fetch("https://api.github.com/user", {
@@ -28,13 +43,16 @@
                 if (response.ok) {
                     const data = await response.json();
                     resultDiv.innerText = "تم الاتصال بنجاح! 🎉\n\nمرحباً يا: " + (data.name || data.login);
+                    resultDiv.style.color = "green";
                 } else {
                     resultDiv.innerText = "حدث خطأ: " + response.status;
+                    resultDiv.style.color = "red";
                 }
             } catch (error) {
                 resultDiv.innerText = "خطأ في الاتصال: " + error.message;
+                resultDiv.style.color = "red";
             }
         }
     </script>
 </body>
-</html>
+    </html>
